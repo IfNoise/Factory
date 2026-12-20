@@ -1,0 +1,82 @@
+﻿Class,Identifiers,Address,Type,Initial Value,Comment
+VAR,DI_Pulse_FE102,X0.0,BOOL,,FE-102 dosing flowmeter pulse (HC200 / I200)
+VAR,DI_ESD_Healthy,X0.1,BOOL,,Hardware ESD loop NC contact (TRUE = healthy)
+VAR,DI_Pulse_FE101,X0.2,BOOL,,FE-101 V-100 inlet flowmeter pulse (HC204)
+VAR,DI_Btn_Start,X0.3,BOOL,,Local Start Cycle pushbutton
+VAR,DI_Pulse_FE401,X0.4,BOOL,,FE-401 V-400 inlet flowmeter pulse (HC208)
+VAR,DI_Btn_FaultReset,X0.5,BOOL,,Local Fault Reset pushbutton
+VAR,DI_Pulse_FE402,X0.6,BOOL,,FE-402 Evaporator feed flowmeter pulse (HC212)
+VAR,DI_AirSupply_OK,X0.7,BOOL,,Instrument air pressure switch OK
+VAR,DI_CE200_Running,X0.8,BOOL,,CE-200 centrifuge running status
+VAR,DO_XV102_Drain,Y0.0,BOOL,,XY-102 Dosing valve FC DN25 (also DY0.0 in I200)
+VAR,DO_XV101a_N2_In,Y0.1,BOOL,,XY-101a V-100 N2 supply valve FC DN15
+VAR,DO_XV101b_Vent,Y0.2,BOOL,,XY-101b V-100 vent valve FC DN15
+VAR,DO_XV201c_N2_In,Y0.3,BOOL,,XY-201c V-300 N2 supply valve FC DN15
+VAR,DO_XV201a_Vent,Y0.4,BOOL,,XY-201a V-300 vent valve FC DN15
+VAR,DO_XV201b_Vacuum,Y0.5,BOOL,,XY-201b V-300 vacuum valve FC DN15
+VAR,DO_XV301_Transfer,Y0.6,BOOL,,XY-301 CE-200 to V-300 valve FC DN25
+VAR,DO_XV302_ToCRC,Y0.7,BOOL,,XY-302 V-300 to CRC valve FC DN25
+VAR,DO_Alarm_Beacon,Y0.8,BOOL,,Alarm beacon and horn
+VAR_RETAIN,HC_FE102_Dosing,HC200,DINT,,32-bit HSC for FE-102 dosing
+VAR_RETAIN,HC_FE101_V100_In,HC204,DINT,,32-bit HSC for FE-101 V-100 inlet
+VAR_RETAIN,HC_FE401_V400_In,HC208,DINT,,32-bit HSC for FE-401 V-400 inlet
+VAR_RETAIN,HC_FE402_Evap_Out,HC212,DINT,,32-bit HSC for FE-402 evaporator feed
+VAR,AI_PIT101_Raw,D28000,INT,,AS04AD-A CH1 PIT-101 raw 4-20mA (verify in HWCONFIG)
+VAR,AI_PIT201_Raw,D28001,INT,,AS04AD-A CH2 PIT-201 raw 4-20mA (verify in HWCONFIG)
+VAR,AI_AS04AD_ErrCode,D28010,WORD,,AS04AD-A channel error status (verify in HWCONFIG)
+VAR,AI_TE201_Raw,D28020,INT,,AS04RTD-A CH1 TE-201 Pt100 raw 0.1 C (verify in HWCONFIG)
+VAR,AI_AS04RTD_ErrCode,D28030,WORD,,AS04RTD-A channel error status (verify in HWCONFIG)
+VAR,g_HMI_BatchState,D1000,INT,0,V-100 SFC state E_BatchState (0..7)
+VAR,g_HMI_V300_State,D1001,INT,0,V-300 SFC state E_V300_State (0..7)
+VAR,g_HMI_OpMode,D1002,INT,0,Operation mode (0=OFF 1=MAN 2=AUTO 3=SVC)
+VAR,g_HMI_ActiveFault,D1003,INT,0,Active fault code E_FaultCode
+VAR,g_HMI_ValveOutBits,D1004,WORD,0,Bitmask of valve output coils
+VAR,g_HMI_PermissiveBits,D1005,WORD,0,Bitmask of startup permissives
+VAR,g_HMI_PIT101_Bar,D1006,REAL,0.0,V-100 pressure PIT-101 (bar)
+VAR,g_HMI_PIT201_Bar,D1008,REAL,0.0,V-300 pressure/vacuum PIT-201 (bar)
+VAR,g_HMI_TE201_C,D1010,REAL,0.0,TE-201 temperature after E-101 (deg C)
+VAR,g_HMI_FE102_FlowLPM,D1012,REAL,0.0,FE-102 instantaneous flow (L/min)
+VAR,g_HMI_DosedVolume_L,D1014,REAL,0.0,Current batch dosed volume (L)
+VAR,g_HMI_FE102_Pulses,D1016,DINT,0,FE-102 current counter HC200
+VAR,g_HMI_FE101_Pulses,D1018,DINT,0,FE-101 current counter HC204
+VAR,g_HMI_FE401_Pulses,D1020,DINT,0,FE-401 current counter HC208
+VAR,g_HMI_FE402_Pulses,D1022,DINT,0,FE-402 current counter HC212
+VAR,g_HMI_V300_Level_L,D1024,REAL,0.0,V-300 active estimated level (L)
+VAR,g_HMI_V400_Level_L,D1026,REAL,0.0,V-400 active estimated level (L)
+VAR,g_HMI_V100_Balance_L,D1028,REAL,0.0,V-100 estimated solvent balance (L)
+VAR,g_Cmd_StartCycle,M1100,BOOL,FALSE,HMI command: Start V-100 dosing cycle
+VAR,g_Cmd_StopAbort,M1101,BOOL,FALSE,HMI command: Stop/Abort cycle
+VAR,g_Cmd_FaultReset,M1102,BOOL,FALSE,HMI command: Fault acknowledge and reset
+VAR,g_Cmd_ModeAuto,M1103,BOOL,FALSE,HMI command: Switch to AUTO mode
+VAR,g_Cmd_ModeManual,M1104,BOOL,FALSE,HMI command: Switch to MANUAL mode
+VAR,g_Cmd_V300_StartFill,M1105,BOOL,FALSE,HMI command: Start V-300 filling
+VAR,g_Cmd_V300_StartXfer,M1106,BOOL,FALSE,HMI command: Start V-300 transfer to CRC
+VAR,g_Cmd_Man_XV101a,M1110,BOOL,FALSE,Manual control XV-101a (N2 V-100)
+VAR,g_Cmd_Man_XV101b,M1111,BOOL,FALSE,Manual control XV-101b (Vent V-100)
+VAR,g_Cmd_Man_XV102,M1112,BOOL,FALSE,Manual control XV-102 (Drain V-100)
+VAR,g_Cmd_Man_XV201a,M1113,BOOL,FALSE,Manual control XV-201a (Vent V-300)
+VAR,g_Cmd_Man_XV201b,M1114,BOOL,FALSE,Manual control XV-201b (Vacuum V-300)
+VAR,g_Cmd_Man_XV201c,M1115,BOOL,FALSE,Manual control XV-201c (N2 V-300)
+VAR,g_Cmd_Man_XV301,M1116,BOOL,FALSE,Manual control XV-301 (Inlet V-300)
+VAR,g_Cmd_Man_XV302,M1117,BOOL,FALSE,Manual control XV-302 (Outlet V-300)
+VAR_RETAIN,DosingConfig,D20000,ST_DosingConfig,,V-100 dosing recipe & overrun buffer (~50 words: D20000..D20049)
+VAR_RETAIN,V300_Config,D20100,ST_V300_Config,,V-300 configuration & pressure/level limits
+VAR_RETAIN,V400_Config,D20150,ST_V400_Config,,V-400 configuration & flow/level limits
+VAR_RETAIN,g_Inv_V100_Balance_L,D20200,REAL,0.0,V-100 retained solvent balance (L)
+VAR_RETAIN,g_Inv_V300_EstVol_L,D20202,REAL,0.0,V-300 retained estimated volume (L)
+VAR_RETAIN,g_Inv_V400_EstVol_L,D20204,REAL,0.0,V-400 retained estimated volume (L)
+VAR,g_DosingRuntime,,ST_DosingRuntime,,V-100 dosing runtime structure
+VAR,g_V300_Runtime,,ST_V300_Runtime,,V-300 runtime structure
+VAR,g_V400_Runtime,,ST_V400_Runtime,,V-400 runtime structure
+VAR,g_PIT101_Ctrl,,ST_PressureCtrl,,V-100 pressure control (PIT-101)
+VAR,g_PIT201_Ctrl,,ST_PressureCtrl,,V-300 pressure/vacuum control (PIT-201)
+VAR,g_TE201_Ctrl,,ST_TempCtrl,,TE-201 temperature control (Pt100)
+VAR,g_Safety,,ST_SafetyStatus,,Global safety and interlock status
+VAR,g_Valve_XV101a,,ST_ValveCtrl,,Valve XV-101a control instance
+VAR,g_Valve_XV101b,,ST_ValveCtrl,,Valve XV-101b control instance
+VAR,g_Valve_XV102,,ST_ValveCtrl,,Valve XV-102 control instance
+VAR,g_Valve_XV201a,,ST_ValveCtrl,,Valve XV-201a control instance
+VAR,g_Valve_XV201b,,ST_ValveCtrl,,Valve XV-201b control instance
+VAR,g_Valve_XV201c,,ST_ValveCtrl,,Valve XV-201c control instance
+VAR,g_Valve_XV301,,ST_ValveCtrl,,Valve XV-301 control instance
+VAR,g_Valve_XV302,,ST_ValveCtrl,,Valve XV-302 control instance

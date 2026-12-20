@@ -1,0 +1,4 @@
+Class,Identifiers,Address,Type,Initial Value,Comment
+VAR_RETAIN,DosingConfig,,ST_DosingConfig,"(TargetVolume_L := 80.0, KFactor_Base := 1.0, PreAct_Pulses := 0, NoFlowTimeout_ms := 300)",
+VAR_RETAIN,DosingRuntime,,ST_DosingRuntime,"(State := ST_IDLE, CutoffTarget_Pulses := 0, OutCounter_PV := 0, InCounter_PV := 0, PulseFreq_Hz := 0, CurrentFlow_LPM := 0, DosedVolume_L := 0, TankBalance_L := 0, CutoffInterruptHit := FALSE, CycleBusy := FALSE)",
+VAR,Var_1,,BOOL,,

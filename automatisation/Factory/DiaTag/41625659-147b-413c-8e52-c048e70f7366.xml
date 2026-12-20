@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Symbolconfiguration>
+  <Header>
+    <ProjectInfo name="Factory" devicename="Controller_1" appname="Controller_1" devType="1" />
+  </Header>
+  <TypeList>
+    <TypeSimple name="T_REAL" iecname="REAL" typeclass="REAL" size="4" swapsize="4" />
+    <TypeSimple name="T_DINT" iecname="DINT" typeclass="DINT" size="4" swapsize="4" />
+    <TypeSimple name="T_INT" iecname="INT" typeclass="INT" size="2" swapsize="2" />
+    <TypeSimple name="T_BOOL" iecname="BOOL" typeclass="BOOL" size="2" swapsize="2" />
+    <TypeArray name="T_ARRAY__0__7__OF_REAL" iecname="ARRAY [0..7] OF REAL" typeclass="Array" basetype="T_REAL" size="32" swapsize="32">
+      <ArrayDim minrange="0" maxrange="7" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__2__OF_DINT" iecname="ARRAY [0..2] OF DINT" typeclass="Array" basetype="T_DINT" size="12" swapsize="12">
+      <ArrayDim minrange="0" maxrange="2" />
+    </TypeArray>
+    <TypeUserDef name="T_ST_DosingConfig" iecname="ST_DosingConfig" pouclass="STRUCTURE" typeclass="Userdef" size="98" swapsize="98">
+      <UserDefElement iecname="TargetVolume_L" type="T_REAL" vartype="VAR" byteoffset="0" />
+      <UserDefElement iecname="KFactor_Base" type="T_REAL" vartype="VAR" byteoffset="4" />
+      <UserDefElement iecname="PreAct_Pulses" type="T_DINT" vartype="VAR" byteoffset="8" />
+      <UserDefElement iecname="MaxOverrun_Pulses" type="T_DINT" vartype="VAR" byteoffset="12" />
+      <UserDefElement iecname="NoFlowTimeout_ms" type="T_DINT" vartype="VAR" byteoffset="16" />
+      <UserDefElement iecname="Curve_FreqHz" type="T_ARRAY__0__7__OF_REAL" vartype="VAR" byteoffset="20" />
+      <UserDefElement iecname="Curve_KFactor" type="T_ARRAY__0__7__OF_REAL" vartype="VAR" byteoffset="52" />
+      <UserDefElement iecname="OverrunHist_Pulses" type="T_ARRAY__0__2__OF_DINT" vartype="VAR" byteoffset="84" />
+      <UserDefElement iecname="HistIndex" type="T_INT" vartype="VAR" byteoffset="96" />
+    </TypeUserDef>
+    <TypeUserDef name="T_E_BatchState" iecname="E_BatchState" basetype="T_INT" typeclass="Enum" size="2" swapsize="2">
+      <UserDefElement iecname="ST_IDLE" type="T_E_BatchState" enumvalue="0" />
+      <UserDefElement iecname="ST_PRE_PRESSURIZE" type="T_E_BatchState" enumvalue="1" />
+      <UserDefElement iecname="ST_STABILIZE" type="T_E_BatchState" enumvalue="2" />
+      <UserDefElement iecname="ST_DOSING" type="T_E_BatchState" enumvalue="3" />
+      <UserDefElement iecname="ST_CUTOFF_WAIT" type="T_E_BatchState" enumvalue="4" />
+      <UserDefElement iecname="ST_VENTING" type="T_E_BatchState" enumvalue="5" />
+      <UserDefElement iecname="ST_DONE" type="T_E_BatchState" enumvalue="6" />
+      <UserDefElement iecname="ST_FAULT" type="T_E_BatchState" enumvalue="7" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_DosingRuntime" iecname="ST_DosingRuntime" pouclass="STRUCTURE" typeclass="Userdef" size="34" swapsize="34">
+      <UserDefElement iecname="State" type="T_E_BatchState" vartype="VAR" byteoffset="0" />
+      <UserDefElement iecname="CutoffTarget_Pulses" type="T_DINT" vartype="VAR" byteoffset="2" />
+      <UserDefElement iecname="OutCounter_PV" type="T_DINT" vartype="VAR" byteoffset="6" />
+      <UserDefElement iecname="InCounter_PV" type="T_DINT" vartype="VAR" byteoffset="10" />
+      <UserDefElement iecname="PulseFreq_Hz" type="T_DINT" vartype="VAR" byteoffset="14" />
+      <UserDefElement iecname="CurrentFlow_LPM" type="T_REAL" vartype="VAR" byteoffset="18" />
+      <UserDefElement iecname="DosedVolume_L" type="T_REAL" vartype="VAR" byteoffset="22" />
+      <UserDefElement iecname="TankBalance_L" type="T_REAL" vartype="VAR" byteoffset="26" />
+      <UserDefElement iecname="CutoffInterruptHit" type="T_BOOL" vartype="VAR" byteoffset="30" />
+      <UserDefElement iecname="CycleBusy" type="T_BOOL" vartype="VAR" byteoffset="32" />
+    </TypeUserDef>
+  </TypeList>
+  <NodeList>
+    <Node name="Controller_1" nodeflags="NonAccessibleName">
+      <Node name="Default_Tag_Table" nodeflags="NonAccessibleName">
+        <Node name="DosingConfig" type="T_ST_DosingConfig" access="ReadWrite" directaddress="W0" />
+        <Node name="DosingRuntime" type="T_ST_DosingRuntime" access="ReadWrite" directaddress="W49" />
+      </Node>
+      <Node name="CANopen_Tag_Table" nodeflags="NonAccessibleName" />
+      <Node name="C_Tag_Table" nodeflags="NonAccessibleName" />
+    </Node>
+  </NodeList>
+</Symbolconfiguration>
